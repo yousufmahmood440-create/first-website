@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iSolutions — Premium Envelope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=block" rel="stylesheet">
+<style>
+  /* DL envelope: 220 x 110 mm, plus 3 mm bleed each side = 226 x 116 mm */
+  @page { size: 226mm 116mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .sheet { width: 226mm; height: 116mm; position: relative; overflow: hidden; page-break-after: always; }
+  .trim  { position: absolute; left: 3mm; top: 3mm; width: 220mm; height: 110mm; }
+
+  /* ---------- Palettes ---------- */
+  .noir     { --bg: #0e0e10; --bg2: #18181b; --ink: #c9cbd0; --foil: linear-gradient(115deg,#8d9096 0%,#f4f5f7 38%,#a7aab0 55%,#e9eaec 75%,#8d9096 100%); --line: rgba(220,222,228,.28); --soft: #8a8c92; }
+  .pearl    { --bg: #f4f2ee; --bg2: #ebe8e2; --ink: #2a2a2c; --foil: linear-gradient(115deg,#2a2a2c,#4a4a4e 50%,#2a2a2c); --line: rgba(40,40,44,.18); --soft: #77767a; }
+  .midnight { --bg: #0d1626; --bg2: #13203a; --ink: #d9c79e; --foil: linear-gradient(115deg,#a88b52 0%,#f3e2b5 40%,#b89a5e 58%,#ecd8a4 78%,#a88b52 100%); --line: rgba(217,199,158,.28); --soft: #9c8f72; }
+
+  .sheet { background: var(--bg); }
+  .sheet.texture::before {           /* subtle paper / soft-touch grain, screen only */
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 50%, var(--bg2) 100%);
+  }
+
+  .foil { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .foil-fill { background: var(--foil); }
+
+  /* ---------- Monogram ---------- */
+  .mono { position: absolute; display: grid; place-items: center; border-radius: 50%; }
+  .mono .ring { position: absolute; inset: 0; border-radius: 50%; padding: .28mm;
+    background: var(--foil);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; }
+  .mono .ring.inner { inset: 1.1mm; padding: .12mm; opacity: .7; }
+  .mono span { font-family: 'Cormorant Garamond', serif; font-weight: 500; line-height: 1; letter-spacing: -.02em; }
+
+  /* ---------- FRONT ---------- */
+  .front .mono { width: 17mm; height: 17mm; left: 50%; top: 25mm; transform: translateX(-50%); }
+  .front .mono span { font-size: 9.2mm; margin-top: -.6mm; }
+  .front .word { position: absolute; left: 0; right: 0; top: 47.5mm; text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 11.5mm; letter-spacing: .06em; line-height: 1; }
+  .front .rule { position: absolute; left: 50%; top: 63mm; width: 14mm; height: .2mm; transform: translateX(-50%); }
+  .front .tag { position: absolute; left: 0; right: 0; top: 66.5mm; text-align: center;
+    font-size: 2.1mm; font-weight: 400; letter-spacing: .55em; text-transform: uppercase; color: var(--soft); padding-left: .55em; }
+  .front .client { position: absolute; left: 0; right: 0; bottom: 9mm; text-align: center;
+    font-size: 1.75mm; font-weight: 500; letter-spacing: .7em; text-transform: uppercase; color: var(--soft); padding-left: .7em; }
+  .front .frame { position: absolute; inset: 5mm; border: .18mm solid var(--line); }
+
+  /* ---------- BACK ---------- */
+  /* flap is the top long edge; seal sits on flap tip */
+  .back .flapguide { position: absolute; left: 0; top: 0; width: 220mm; height: 46mm; }
+  .back .seal { width: 13mm; height: 13mm; left: 50%; top: 33mm; transform: translateX(-50%); }
+  .back .seal span { font-size: 6.6mm; margin-top: -.4mm; }
+  .back .info { position: absolute; left: 14mm; right: 14mm; bottom: 12mm;
+    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; column-gap: 7mm; }
+  .back .col { text-align: center; }
+  .back .lbl { font-size: 1.55mm; font-weight: 500; letter-spacing: .45em; text-transform: uppercase; padding-left: .45em; margin-bottom: 1.6mm; }
+  .back .txt { font-size: 2.05mm; font-weight: 300; letter-spacing: .06em; line-height: 1.55; color: var(--ink); opacity: .9; }
+  .back .vr  { width: .18mm; height: 8mm; background: var(--line); }
+  .back .baseline { position: absolute; left: 14mm; right: 14mm; bottom: 28mm; height: .18mm; background: var(--line); }
+  .back .bwm { position: absolute; left: 0; right: 0; bottom: 31.5mm; text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 4.2mm; font-weight: 500; letter-spacing: .08em; }
+
+  /* guides only on screen mock-ups */
+  .print .guide { display: none; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const variants = (q.get('v') || 'noir,pearl,midnight').split(',');
+  const sides = (q.get('side') || 'front,back').split(',');
+  const mode = q.get('mode') || 'print';
+  document.body.classList.add(mode);
+
+  const front = v => `
+    <section class="sheet ${v} front ${mode==='mock'?'texture':''}"><div class="trim">
+      <div class="frame"></div>
+      <div class="mono"><div class="ring"></div><span class="foil">iS</span></div>
+      <div class="word foil">iSolutions</div>
+      <div class="rule foil-fill"></div>
+      <div class="tag">Your One Roof Solution</div>
+      <div class="client">Private Client</div>
+    </div></section>`;
+
+  const back = v => `
+    <section class="sheet ${v} back ${mode==='mock'?'texture':''}"><div class="trim">
+      <svg class="flapguide guide" viewBox="0 0 220 46" preserveAspectRatio="none">
+        <polyline points="0,0 110,46 220,0" fill="none" stroke="var(--line)" stroke-width=".25"/>
+      </svg>
+      <div class="mono seal"><div class="ring"></div><span class="foil">iS</span></div>
+      <div class="bwm foil">iSolutions</div>
+      <div class="baseline"></div>
+      <div class="info">
+        <div class="col"><div class="lbl foil">Star City Mall</div>
+          <div class="txt">Shop G-98–99, Ground Floor<br>Saddar, Karachi</div></div>
+        <div class="vr"></div>
+        <div class="col"><div class="lbl foil">Saima Drive-In Mall</div>
+          <div class="txt">Shop G-A30<br>Near Millennium Mall, Karachi</div></div>
+        <div class="vr"></div>
+        <div class="col"><div class="lbl foil">Online</div>
+          <div class="txt">isolutionspakistan.com<br>&nbsp;</div></div>
+      </div>
+    </div></section>`;
+
+  let html = '';
+  for (const v of variants) for (const s of sides) html += (s === 'front' ? front : back)(v);
+  document.write(html);
+</script>
+</body>
+</html>

@@ -38,6 +38,25 @@
   .color .badge { box-shadow: 0 0 0 .7mm #fff, 0 0 0 1mm #7a3aa8; }
   .night .badge { box-shadow: 0 0 0 .7mm #120d30, 0 0 0 1mm #9b7bff; }
 
+
+  /* ---------- LIGHT THEME (sky blue, from the logo badge) ---------- */
+  .light, .sky { --ink:#24325e; --soft:#56628a; --mute:#a9c6dd; --rule:#24325e;
+    --orbit1:rgba(95,200,236,.75); --orbit2:rgba(176,150,232,.55); --dot:#f07ab8;
+    --grad: linear-gradient(90deg,#7fd6f5 0%,#5fc8ec 30%,#a98ee8 65%,#f29ac8 100%); }
+  .light.sheet { background: linear-gradient(160deg,#ffffff 0%,#ffffff 45%,#eef9fe 100%); }
+  .sky.sheet { background: radial-gradient(120% 140% at 20% 40%, #ffffff 0%, #e9f7fd 40%, #cdeefb 100%); }
+  .light .bar, .sky .bar { background: var(--grad); height:4.5mm; }
+  .light .f-thanks i, .sky .f-thanks i { background: var(--grad); height:.6mm; }
+  .light .b-left, .sky .b-left { border-top:none; position:relative; }
+  .light .b-left::before, .sky .b-left::before { content:""; position:absolute; left:0; right:0; top:0; height:.4mm; background:var(--grad); }
+  .light .gtext, .sky .gtext { background: linear-gradient(95deg,#2fb3e6 0%,#4f8fe0 35%,#9a72dd 70%,#e470ad 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .light .pill, .sky .pill { border-color:#5fc8ec; color:#24325e; }
+  .light .qr, .sky .qr { background: linear-gradient(155deg,#8fdcf7 0%,#5fc8ec 45%,#a98ee8 100%); color:#ffffff; box-shadow:none; }
+  .light .qr h4, .sky .qr h4, .light .qr p, .sky .qr p { text-shadow: 0 0 .6mm rgba(30,60,110,.35); }
+  .light .addr svg, .sky .addr svg { color:#2fb3e6; }
+  .light .badge, .sky .badge { box-shadow: 0 0 0 .7mm #fff, 0 0 0 1mm #5fc8ec; }
+  .streaks { position:absolute; inset:0; width:220mm; height:110mm; }
+
   /* logo used exactly as supplied */
   .logo { display:block; object-fit:contain; }
   .white .logo.bare { mix-blend-mode: multiply; }
@@ -90,9 +109,9 @@
 <body>
 <script>
   const q = new URLSearchParams(location.search);
-  const variants = (q.get('v') || 'color,night').split(',');
+  const variants = (q.get('v') || 'light,sky').split(',');
   const BADGE = 'assets/logo-color-badge.jpg';
-  const isColor = v => v === 'color' || v === 'night';
+  const isColor = v => ['color','night','light','sky'].includes(v);
   const sides = (q.get('side') || 'front,back').split(',');
   const mode = q.get('mode') || 'print';
   document.body.classList.add(mode);
@@ -107,6 +126,10 @@
       <circle cx="${cx-55.5}" cy="${cy+24.5}" r="1.3" fill="var(--dot, var(--ink))"/>
     </svg>`;
 
+
+  const streaks = v => (v==='light'||v==='sky') ? `<svg class="streaks" viewBox="0 0 220 110" aria-hidden="true"><g stroke="#8fe3f7" stroke-linecap="round" opacity=".45">
+      <line x1="150" y1="110" x2="214" y2="8" stroke-width=".5"/><line x1="160" y1="110" x2="220" y2="14" stroke-width="1.6" opacity=".5"/>
+      <line x1="172" y1="110" x2="220" y2="34" stroke-width=".35"/></g></svg>` : '';
   const brandLogo = v => isColor(v)
     ? `<div class="badge" style="width:31mm;height:31mm"><img src="${BADGE}" alt="iSolutions logo"></div>`
     : v === 'white'
@@ -115,7 +138,7 @@
 
   const front = v => `
     <section class="sheet ${v}"><div class="trim">
-      ${orbits(190, 45)}
+      ${streaks(v)}${orbits(190, 45)}
       <div class="f-thanks"><i></i>THANK YOU FOR YOUR PURCHASE</div>
       <div class="f-brand">
         ${brandLogo(v)}

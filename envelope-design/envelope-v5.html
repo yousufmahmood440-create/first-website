@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iSolutions — Premium Envelope v5 (light, QR on front)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=block" rel="stylesheet">
+<style>
+  /* DL envelope 220 x 110 mm + 3 mm bleed = 226 x 116 mm */
+  @page { size: 226mm 116mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  .sheet { width: 226mm; height: 116mm; position: relative; overflow: hidden; page-break-after: always; color: #24325e; }
+  .light.sheet { background: #ffffff; }
+  .sky.sheet   { background: linear-gradient(160deg, #ffffff 0%, #f1fafe 50%, #dff3fc 100%); }
+  .trim { position: absolute; left: 3mm; top: 3mm; width: 220mm; height: 110mm; }
+
+  .grad-bg   { background: linear-gradient(90deg, #7fd6f5 0%, #5fc8ec 30%, #a98ee8 65%, #f29ac8 100%); }
+  .grad-text { background: linear-gradient(95deg, #2fb3e6 0%, #4f8fe0 35%, #9a72dd 70%, #e470ad 100%);
+               -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bar { position: absolute; left: -3mm; right: -3mm; bottom: -3mm; height: 4.5mm; }
+
+  /* colour logo badge, used as supplied, cropped to its circle */
+  .badge { position: absolute; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 .7mm #fff, 0 0 0 .95mm #5fc8ec; }
+  .badge img { position: absolute; width: 123%; height: 123%; left: -11.5%; top: -12.2%; max-width: none; }
+
+  /* ---------- FRONT ---------- */
+  .f-badge { width: 30mm; height: 30mm; left: 16mm; top: 34mm; }
+  .f-text  { position: absolute; left: 53mm; top: 37.5mm; }
+  .f-name  { font-size: 15.5mm; font-weight: 800; letter-spacing: -.65mm; line-height: .9; }
+  .f-sub   { display: flex; align-items: center; gap: 2.4mm; margin-top: 4.2mm; padding-left: .5mm; white-space: nowrap; }
+  .f-sub b  { font-size: 2.4mm; font-weight: 600; letter-spacing: 1mm; color: #56628a; }
+  .f-sub i  { width: .25mm; height: 2.8mm; background: #a9c6dd; display: block; }
+  .f-sub em { font-size: 2.9mm; font-weight: 500; color: #56628a; }
+  .f-div   { position: absolute; left: 160mm; top: 29mm; width: .25mm; height: 46mm; background: #d6ecf7; }
+  .f-qr    { position: absolute; right: 16mm; top: 25mm; width: 32mm; text-align: center; }
+  .f-qr h4 { font-size: 2.1mm; font-weight: 700; letter-spacing: .6mm; margin-bottom: 2.2mm; color: #24325e; padding-left: .6mm; }
+  .f-qr .tile { width: 32mm; height: 32mm; padding: 2mm; background: #fff; border-radius: 2.4mm; box-shadow: 0 0 0 .3mm #bfe6f7; }
+  .f-qr .tile img { width: 100%; height: 100%; display: block; }
+  .f-qr p  { font-size: 2.2mm; font-weight: 500; color: #56628a; margin-top: 2.4mm; }
+  .f-foot  { position: absolute; left: 16mm; bottom: 10mm; font-size: 2mm; font-weight: 600; letter-spacing: .7mm; color: #8a96b8; }
+
+  /* ---------- BACK ---------- */
+  .b-badge { width: 15mm; height: 15mm; left: 102.5mm; top: 31mm; }
+  .b-flap  { position: absolute; left: 0; top: 0; width: 220mm; height: 38.5mm; }
+  .b-name  { position: absolute; left: 16mm; bottom: 34mm; font-size: 5.4mm; font-weight: 800; letter-spacing: -.2mm; }
+  .b-rule  { position: absolute; left: 16mm; right: 16mm; bottom: 30.5mm; height: .35mm; }
+  .b-cols  { position: absolute; left: 16mm; right: 16mm; bottom: 12mm; display: grid; grid-template-columns: 1.1fr 1.1fr .8fr; gap: 8mm; }
+  .col b   { display: block; font-size: 2.3mm; font-weight: 700; letter-spacing: .3mm; margin-bottom: 1.3mm; }
+  .col span{ display: block; font-size: 2.3mm; line-height: 1.55; color: #56628a; }
+  .b-cats  { position: absolute; right: 16mm; bottom: 34.4mm; font-size: 2.1mm; font-weight: 600; letter-spacing: .5mm; color: #8a96b8; }
+
+  .print .guide { display: none; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const variants = (q.get('v') || 'light,sky').split(',');
+  const sides = (q.get('side') || 'front,back').split(',');
+  const mode = q.get('mode') || 'print';
+  document.body.classList.add(mode);
+  const BADGE = 'assets/logo-color-badge.jpg', QR = 'assets/qr.svg';
+
+  const front = v => `
+    <section class="sheet ${v}"><div class="trim">
+      <div class="badge f-badge"><img src="${BADGE}" alt="iSolutions logo"></div>
+      <div class="f-text">
+        <div class="f-name grad-text">iSolutions</div>
+        <div class="f-sub"><b>PAKISTAN</b><i></i><em>Digital Power. In Your Pocket.</em></div>
+      </div>
+      <div class="f-div"></div>
+      <div class="f-qr">
+        <h4>SCAN TO CONNECT</h4>
+        <div class="tile"><img src="${QR}" alt="QR code to isolutionspakistan.web.app"></div>
+        <p>Call or WhatsApp our team</p>
+      </div>
+      <div class="f-foot">THANK YOU FOR YOUR PURCHASE</div>
+      <div class="bar grad-bg"></div>
+    </div></section>`;
+
+  const back = v => `
+    <section class="sheet ${v}"><div class="trim">
+      <svg class="b-flap guide" viewBox="0 0 220 38.5" preserveAspectRatio="none"><polyline points="0,0 110,38.5 220,0" fill="none" stroke="#a9c6dd" stroke-width=".25" stroke-dasharray="1.2 1"/></svg>
+      <div class="badge b-badge"><img src="${BADGE}" alt=""></div>
+      <div class="b-name grad-text">iSolutions</div>
+      <div class="b-cats">ONE ROOF SOLUTION &nbsp;·&nbsp; MOBILE &nbsp;·&nbsp; ACCESSORIES &nbsp;·&nbsp; REPAIRING</div>
+      <div class="b-rule grad-bg"></div>
+      <div class="b-cols">
+        <div class="col"><b>Star City Mall</b><span>Shop # G98–99, Ground Floor<br>Saddar, Karachi</span></div>
+        <div class="col"><b>Saima Drive-In Mall</b><span>Shop # G-A30<br>Near Millennium Mall, Karachi</span></div>
+        <div class="col"><b>Online</b><span>isolutionspakistan.com</span></div>
+      </div>
+      <div class="bar grad-bg"></div>
+    </div></section>`;
+
+  let html = '';
+  for (const v of variants) for (const s of sides) html += (s === 'front' ? front : back)(v);
+  document.write(html);
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iSolutions — Premium Envelope v6 (left flap)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=block" rel="stylesheet">
+<style>
+  /* DL envelope 220 x 110 mm + 3 mm bleed = 226 x 116 mm. Flap on the LEFT short edge. */
+  @page { size: 226mm 116mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  .sheet { width: 226mm; height: 116mm; position: relative; overflow: hidden; page-break-after: always;
+           color: #22305a; background: #ffffff; }
+  .trim  { position: absolute; left: 3mm; top: 3mm; width: 220mm; height: 110mm; }
+
+  .grad-bg   { background: linear-gradient(90deg, #8ddcf6 0%, #5fc8ec 32%, #a98ee8 68%, #f29ac8 100%); }
+  .grad-text { background: linear-gradient(95deg, #2fb3e6 0%, #4f8fe0 35%, #9a72dd 70%, #e470ad 100%);
+               -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .label { font-size: 1.9mm; font-weight: 600; letter-spacing: .75mm; color: #8792b4; }
+
+  /* colour logo badge, used as supplied, cropped to its circle */
+  .badge { position: absolute; border-radius: 50%; overflow: hidden;
+           box-shadow: 0 0 0 .8mm #fff, 0 0 0 1mm #8ddcf6, 0 1.2mm 3mm rgba(60,140,190,.18); }
+  .badge img { position: absolute; width: 123%; height: 123%; left: -11.5%; top: -12.2%; max-width: none; }
+
+  .watermark { position: absolute; inset: 0; width: 220mm; height: 110mm; }
+
+  /* ---------- FRONT ---------- */
+  .frame   { position: absolute; inset: 6mm; border: .2mm solid #d4edf8; border-radius: 1.2mm; }
+  .edge    { position: absolute; left: -3mm; right: -3mm; bottom: -3mm; height: 4.2mm; }
+  .f-badge { width: 25mm; height: 25mm; left: 20mm; top: 42.5mm; }
+  .f-text  { position: absolute; left: 53mm; top: 45mm; }
+  .f-name  { font-size: 12.6mm; font-weight: 800; letter-spacing: -.5mm; line-height: .9; }
+  .f-sub   { display: flex; align-items: center; gap: 2.2mm; margin-top: 3.6mm; padding-left: .4mm; white-space: nowrap; }
+  .f-sub b  { font-size: 2mm; font-weight: 600; letter-spacing: .95mm; color: #56628a; }
+  .f-sub i  { width: .2mm; height: 2.4mm; background: #b8d9ea; display: block; }
+  .f-sub em { font-size: 2.55mm; font-weight: 400; color: #56628a; }
+  .f-div   { position: absolute; left: 151mm; top: 30mm; width: .2mm; height: 50mm;
+             background: linear-gradient(#ffffff00, #bfe4f5 20%, #bfe4f5 80%, #ffffff00); }
+  .f-qr    { position: absolute; left: 162mm; top: 27.5mm; width: 38mm; text-align: center; }
+  .f-qr .label { color: #22305a; font-weight: 700; padding-left: .75mm; }
+  .tile    { position: relative; width: 27mm; height: 27mm; margin: 2.6mm auto 0; padding: 1.6mm; background: #fff; }
+  .tile img { width: 100%; height: 100%; display: block; }
+  .tile i  { position: absolute; width: 3.2mm; height: 3.2mm; border-color: #5fc8ec; border-style: solid; }
+  .tile i:nth-child(1) { left: -1mm; top: -1mm; border-width: .35mm 0 0 .35mm; }
+  .tile i:nth-child(2) { right: -1mm; top: -1mm; border-width: .35mm .35mm 0 0; border-color: #a98ee8; }
+  .tile i:nth-child(3) { left: -1mm; bottom: -1mm; border-width: 0 0 .35mm .35mm; border-color: #8ddcf6; }
+  .tile i:nth-child(4) { right: -1mm; bottom: -1mm; border-width: 0 .35mm .35mm 0; border-color: #f29ac8; }
+  .f-qr p  { font-size: 2.05mm; font-weight: 500; color: #56628a; margin-top: 2.8mm; }
+  .f-foot  { position: absolute; left: 20mm; bottom: 13mm; }
+  .f-web   { position: absolute; right: 20mm; bottom: 13mm; font-size: 2.05mm; font-weight: 600; letter-spacing: .3mm; color: #56628a; }
+
+  /* ---------- BACK (flap on the left) ---------- */
+  .flap    { position: absolute; left: -3mm; top: -3mm; width: 226mm; height: 116mm; }
+  .b-badge { width: 16mm; height: 16mm; left: 54mm; top: 47mm; }
+  .b-head  { position: absolute; right: 18mm; top: 20mm; text-align: right; }
+  .b-name  { font-size: 7mm; font-weight: 800; letter-spacing: -.25mm; line-height: 1; }
+  .b-head .label { margin-top: 2.2mm; }
+  .b-rule  { position: absolute; left: 92mm; right: 18mm; top: 39mm; height: .3mm; }
+  .b-cols  { position: absolute; left: 92mm; right: 18mm; top: 47mm; display: grid; grid-template-columns: 1.15fr 1.15fr .8fr; gap: 7mm; }
+  .col b   { display: block; font-size: 2.15mm; font-weight: 700; letter-spacing: .25mm; margin-bottom: 1.1mm; }
+  .col span{ display: block; font-size: 2.15mm; line-height: 1.6; color: #56628a; }
+  .b-cats  { position: absolute; left: 92mm; bottom: 15mm; display: flex; gap: 3mm; }
+  .b-edge  { position: absolute; left: -3mm; right: -3mm; bottom: -3mm; height: 4.2mm; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const sides = (q.get('side') || 'front,back').split(',');
+  const BADGE = 'assets/logo-color-badge.jpg', QR = 'assets/qr.svg';
+
+  // faint orbit watermark taken from the logo's ring
+  const watermark = (cx, cy, rx, ry, rot) => `
+    <svg class="watermark" viewBox="0 0 220 110" aria-hidden="true"><g fill="none">
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" stroke="#e3f4fb" stroke-width=".45"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx*.88}" ry="${ry*.8}" transform="rotate(${rot} ${cx} ${cy})" stroke="#f0eafb" stroke-width=".35"/>
+    </g></svg>`;
+
+  const front = () => `
+    <section class="sheet"><div class="trim">
+      ${watermark(84, 56, 60, 19, -10)}
+      <div class="frame"></div>
+      <div class="badge f-badge"><img src="${BADGE}" alt="iSolutions logo"></div>
+      <div class="f-text">
+        <div class="f-name grad-text">iSolutions</div>
+        <div class="f-sub"><b>PAKISTAN</b><i></i><em>Digital Power. In Your Pocket.</em></div>
+      </div>
+      <div class="f-div"></div>
+      <div class="f-qr">
+        <div class="label">SCAN TO CONNECT</div>
+        <div class="tile"><i></i><i></i><i></i><i></i><img src="${QR}" alt="QR code to isolutionspakistan.web.app"></div>
+        <p>Call or WhatsApp our team</p>
+      </div>
+      <div class="f-foot label">THANK YOU FOR YOUR PURCHASE</div>
+      <div class="f-web">isolutionspakistan.com</div>
+      <div class="edge grad-bg"></div>
+    </div></section>`;
+
+  // flap: left short edge, tip pointing right at x = 62 mm (trim coords), printed in a soft sky tint
+  const back = () => `
+    <section class="sheet"><div class="trim">
+      <svg class="flap" viewBox="-3 -3 226 116" aria-hidden="true">
+        <defs>
+          <linearGradient id="flapFill" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d9f1fb"/><stop offset=".7" stop-color="#ecf8fd"/><stop offset="1" stop-color="#f6f1fd"/>
+          </linearGradient>
+          <linearGradient id="flapEdge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8ddcf6"/><stop offset=".5" stop-color="#a98ee8"/><stop offset="1" stop-color="#f29ac8"/>
+          </linearGradient>
+        </defs>
+        <path d="M-3,-3 L0,-3 L56,49.5 Q62,55 56,60.5 L0,113 L-3,113 Z" fill="url(#flapFill)"/>
+        <path d="M0,-3 L56,49.5 Q62,55 56,60.5 L0,113" fill="none" stroke="url(#flapEdge)" stroke-width=".35"/>
+      </svg>
+      <div class="badge b-badge"><img src="${BADGE}" alt=""></div>
+      <div class="b-head">
+        <div class="b-name grad-text">iSolutions</div>
+        <div class="label">ONE ROOF SOLUTION</div>
+      </div>
+      <div class="b-rule grad-bg"></div>
+      <div class="b-cols">
+        <div class="col"><b>Star City Mall</b><span>Shop # G98–99, Ground Floor<br>Saddar, Karachi</span></div>
+        <div class="col"><b>Saima Drive-In Mall</b><span>Shop # G-A30<br>Near Millennium Mall, Karachi</span></div>
+        <div class="col"><b>Online</b><span>isolutionspakistan.com</span></div>
+      </div>
+      <div class="b-cats label"><span>MOBILE</span><span>·</span><span>ACCESSORIES</span><span>·</span><span>REPAIRING</span></div>
+      <div class="b-edge grad-bg"></div>
+    </div></section>`;
+
+  let html = '';
+  for (const s of sides) html += (s === 'front' ? front : back)();
+  document.write(html);
+</script>
+</body>
+</html>

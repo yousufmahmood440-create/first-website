@@ -30,7 +30,9 @@ IMPORTANT CHECKS BEFORE PRINTING
 1. Print one proof and scan the QR code. It must open: https://isolutionspakistan.web.app
 2. Keep the QR code at least 25 mm wide. Do not shrink it.
 3. Colours on paper look slightly less bright than on a phone or computer screen. This is normal.
-4. Paper suggestion: 120–150 gsm white uncoated or matt paper.
+   Please print a COLOUR PROOF first and check the smooth colour blend for stripes (banding).
+4. Paper suggestion: 150 gsm white matt (coated) paper for the premium feel and richer colours.
+   Uncoated paper will make the colours look duller.
 5. The logo image is low resolution. If you have the original logo file (AI / CDR / EPS / SVG),
    replace it for a sharper print.
 6. Check the shop addresses before the full print run:

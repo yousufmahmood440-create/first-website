@@ -26,21 +26,21 @@
   .grad-text { background: linear-gradient(95deg, #2fb3e6 0%, #4f8fe0 35%, #9a72dd 70%, #e470ad 100%);
                -webkit-background-clip: text; background-clip: text; color: transparent; }
   .grad-line { background: linear-gradient(90deg, #2fb3e6 0%, #4f8fe0 35%, #9a72dd 70%, #e470ad 100%); }
-  .label { font-size: 1.9mm; font-weight: 600; letter-spacing: .75mm; color: #6e7aa0; }
+  .label { font-size: 2.2mm; font-weight: 700; letter-spacing: .7mm; color: #4a5680; }
 
   /* colour logo badge, used as supplied, cropped to its circle */
   .badge { position: absolute; border-radius: 50%; overflow: hidden; }
-  .badge img { position: absolute; width: 123%; height: 123%; left: -11.5%; top: -12.2%; max-width: none; }
+  .badge img { position: absolute; width: 133%; height: 133%; left: -16.7%; top: -17.4%; max-width: none; }
 
   /* ---------- FRONT ---------- */
   .f-panel { position: absolute; left: 147mm; top: -3mm; right: -3mm; bottom: -3mm; }
   .f-top   { position: absolute; left: 18mm; top: 14mm; display: flex; align-items: center; gap: 2.6mm; }
   .f-top i { width: 6mm; height: .5mm; border-radius: 1mm; display: block; }
-  .f-badge { width: 33mm; height: 33mm; left: 17mm; top: 37mm; box-shadow: 0 0 0 .8mm #fff, 0 0 0 1.05mm #c9b9f2, 0 1.5mm 4mm rgba(80,110,200,.18); }
+  .f-badge { width: 33mm; height: 33mm; left: 17mm; top: 37mm; box-shadow: 0 0 0 .8mm #fff, 0 0 0 1.05mm #c9b9f2; }
   .f-text  { position: absolute; left: 57mm; top: 42.5mm; }
   .f-name  { font-size: 14.2mm; font-weight: 800; letter-spacing: -.55mm; line-height: .9; }
   .f-sub   { display: flex; align-items: center; gap: 2.2mm; margin-top: 3.8mm; padding-left: .4mm; white-space: nowrap; }
-  .f-sub b  { font-size: 2mm; font-weight: 600; letter-spacing: .95mm; color: #4a5680; }
+  .f-sub b  { font-size: 2.3mm; font-weight: 600; letter-spacing: .95mm; color: #4a5680; }
   .f-sub i  { width: .22mm; height: 2.4mm; background: #c3b4ee; display: block; }
   .f-sub em { font-size: 2.6mm; font-weight: 400; color: #4a5680; }
   .f-cats  { position: absolute; left: 18mm; bottom: 13mm; display: flex; align-items: center; gap: 2.6mm; }
@@ -48,12 +48,12 @@
   .f-cats .label:first-child { color: #1f2b55; font-weight: 700; }
 
   .card    { position: absolute; left: 155.5mm; top: 18mm; width: 56mm; height: 66mm; background: #fff; border-radius: 3.2mm;
-             box-shadow: 0 2mm 6mm rgba(40,50,120,.16); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+             display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .card .label { color: #1f2b55; font-weight: 700; padding-left: .75mm; }
   .card img { width: 33mm; height: 33mm; display: block; margin: 3mm 0 2.6mm; }
-  .card p  { font-size: 2.15mm; font-weight: 500; color: #4a5680; }
+  .card p  { font-size: 2.4mm; font-weight: 500; color: #4a5680; }
   .card .bar { width: 10mm; height: .5mm; border-radius: 1mm; margin-top: 3mm; }
-  .f-web   { position: absolute; left: 147mm; right: 0; bottom: 12mm; text-align: center; font-size: 2.15mm; font-weight: 600; letter-spacing: .35mm; color: #fff; }
+  .f-web   { position: absolute; left: 147mm; right: 0; bottom: 12mm; text-align: center; font-size: 2.5mm; font-weight: 700; letter-spacing: .35mm; color: #fff; }
 
   /* ---------- BACK (flap on the left) ---------- */
   .flap    { position: absolute; left: -3mm; top: -3mm; width: 70mm; height: 116mm;
@@ -81,8 +81,7 @@
   .full .f-cats .dot { background: #ffffff; }
   .full .f-top i, .full .b-rule { background: rgba(255,255,255,.75); }
   .full .col .pin { background: #ffffff !important; }
-  .full .f-badge, .full .b-badge { box-shadow: 0 0 0 .8mm #fff, 0 1.5mm 4mm rgba(40,50,120,.22); }
-  .full .card { box-shadow: 0 2.5mm 7mm rgba(40,50,120,.22); }
+  .full .f-badge, .full .b-badge { box-shadow: 0 0 0 .8mm #fff; }
   .full .card .label { color: #1f2b55; }
   .full .f-div { position:absolute; left:147mm; top:14mm; bottom:14mm; width:.25mm; background: rgba(255,255,255,.45); }
   .full .wash-bg { position:absolute; left:-3mm; top:-3mm; right:-3mm; bottom:-3mm; }
@@ -127,7 +126,6 @@
         <div class="f-name grad-text">iSolutions</div>
         <div class="f-sub"><b>PAKISTAN</b><i></i><em>Digital Power. In Your Pocket.</em></div>
       </div>
-      <div class="f-cats"><span class="label">ONE ROOF SOLUTION</span><span class="dot"></span><span class="label">MOBILE</span><span class="dot"></span><span class="label">ACCESSORIES</span><span class="dot"></span><span class="label">REPAIRING</span></div>
       <div class="card">
         <div class="label">SCAN TO CONNECT</div>
         <img src="${QR}" alt="QR code to isolutionspakistan.web.app">

@@ -93,6 +93,7 @@
   .mono .label, .mono .col span, .mono .b-foot em { color:#000; }
   .mono .grad-line { background:#000; }
   .mono .col .pin { background:#000 !important; }
+  .mono .b-badge { box-shadow: 0 0 0 .7mm #fff, 0 0 0 .95mm #000; }
   .mono .b-logo { position:absolute; right:24mm; top:19mm; width:14mm; height:15.5mm; object-fit:contain; mix-blend-mode:multiply; filter: grayscale(1) contrast(1.15); }
 
   /* ---------- PRESS MODE: crop marks around each sheet ---------- */
@@ -139,7 +140,7 @@
   const back = v => `
     <section class="sheet ${v}"><div class="trim">
       ${v==='full' ? '<div class="wash-bg wash"></div>' : ''}
-      ${v==='mono' ? `<img class="b-logo" src="${LOGO_BW}" alt="">` : `<div class="badge b-badge"><img src="${BADGE}" alt=""></div>`}
+      ${v==='mono' ? `<div class="badge b-badge"><img src="assets/logo-badge-gray.png" alt=""></div>` : `<div class="badge b-badge"><img src="${BADGE}" alt=""></div>`}
       <div class="b-head">
         <div class="b-name grad-text">iSolutions</div>
         <div class="label">ONE ROOF SOLUTION</div>

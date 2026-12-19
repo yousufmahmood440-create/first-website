@@ -86,6 +86,20 @@
   .full .card .label { color: #1f2b55; }
   .full .f-div { position:absolute; left:147mm; top:14mm; bottom:14mm; width:.25mm; background: rgba(255,255,255,.45); }
   .full .wash-bg { position:absolute; left:-3mm; top:-3mm; right:-3mm; bottom:-3mm; }
+
+  /* ---------- ONE-COLOUR BACK (black ink only, lower print cost) ---------- */
+  .mono.sheet { color:#000; background:#fff; }
+  .mono .grad-text { background:none; -webkit-text-fill-color:#000; color:#000; }
+  .mono .label, .mono .col span, .mono .b-foot em { color:#000; }
+  .mono .grad-line { background:#000; }
+  .mono .col .pin { background:#000 !important; }
+  .mono .b-logo { position:absolute; right:24mm; top:19mm; width:14mm; height:15.5mm; object-fit:contain; mix-blend-mode:multiply; filter: grayscale(1) contrast(1.15); }
+
+  /* ---------- PRESS MODE: crop marks around each sheet ---------- */
+  .page { width:240mm; height:130mm; position:relative; background:#fff; page-break-after:always; overflow:hidden; }
+  .page .sheet { position:absolute; left:7mm; top:7mm; page-break-after:auto; }
+  .page svg.marks { position:absolute; inset:0; width:240mm; height:130mm; }
+  .page .slug { position:absolute; left:12mm; top:1.6mm; font-size:2mm; color:#000; font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:.1mm; }
 </style>
 </head>
 <body>
@@ -93,7 +107,15 @@
   const q = new URLSearchParams(location.search);
   const sides = (q.get('side') || 'front,back').split(',');
   const variants = (q.get('v') || 'panel,full').split(',');
-  const BADGE = 'assets/logo-color-badge.jpg', QR = 'assets/qr.svg';
+  const BADGE = 'assets/logo-color-badge.jpg', QR = 'assets/qr.svg', LOGO_BW = 'assets/logo-bw.png';
+  const press = q.get('press') === '1';
+  if (press) { const st = document.createElement('style'); st.textContent = '@page { size: 240mm 130mm; margin: 0; }'; document.head.appendChild(st); }
+  const marks = `<svg class="marks" viewBox="0 0 240 130"><g stroke="#000" stroke-width=".25">
+      <line x1="0" y1="10" x2="6" y2="10"/><line x1="10" y1="0" x2="10" y2="6"/>
+      <line x1="234" y1="10" x2="240" y2="10"/><line x1="230" y1="0" x2="230" y2="6"/>
+      <line x1="0" y1="120" x2="6" y2="120"/><line x1="10" y1="124" x2="10" y2="130"/>
+      <line x1="234" y1="120" x2="240" y2="120"/><line x1="230" y1="124" x2="230" y2="130"/></g></svg>`;
+  const wrap = (html, label) => press ? `<div class="page">${marks}<div class="slug">iSolutions DL envelope · ${label} · trim 220 × 110 mm · bleed 3 mm · flap on LEFT side of back</div>${html}</div>` : html;
 
   const front = v => `
     <section class="sheet ${v}"><div class="trim">
@@ -117,7 +139,7 @@
   const back = v => `
     <section class="sheet ${v}"><div class="trim">
       ${v==='full' ? '<div class="wash-bg wash"></div>' : ''}
-      <div class="badge b-badge"><img src="${BADGE}" alt=""></div>
+      ${v==='mono' ? `<img class="b-logo" src="${LOGO_BW}" alt="">` : `<div class="badge b-badge"><img src="${BADGE}" alt=""></div>`}
       <div class="b-head">
         <div class="b-name grad-text">iSolutions</div>
         <div class="label">ONE ROOF SOLUTION</div>
@@ -129,11 +151,13 @@
         <div class="col"><b><span class="pin" style="background:#e470ad"></span>Online</b><span>isolutionspakistan.com</span></div>
       </div>
       <div class="b-foot"><em>Digital Power. In Your Pocket.</em><span class="label">MOBILE · ACCESSORIES · REPAIRING</span></div>
-      ${v==='full' ? '' : '<div class="b-edge wash"></div>'}
+      ${v==='full' || v==='mono' ? '' : '<div class="b-edge wash"></div>'}
     </div></section>`;
 
   let html = '';
-  for (const v of variants) for (const s of sides) html += (s === 'front' ? front : back)(v);
+  const plist = q.get('p');
+  if (plist) for (const item of plist.split(',')) { const [v, s] = item.split('-'); html += wrap((s === 'front' ? front : back)(v), `${s.toUpperCase()} (${v === 'mono' ? '1 colour: BLACK only' : 'full colour CMYK'})`); }
+  else for (const v of variants) for (const s of sides) html += wrap((s === 'front' ? front : back)(v), s.toUpperCase());
   document.write(html);
 </script>
 </body>

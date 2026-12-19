@@ -1,0 +1,39 @@
+iSolutions — Premium Envelope — Print Instructions
+==================================================
+
+SIZE
+- Envelope: DL, 220 x 110 mm (finished / trim size)
+- Bleed: 3 mm on every side (artwork size 226 x 116 mm)
+- PDF pages are 240 x 130 mm with crop marks. Cut on the crop marks.
+- The envelope flap is on the LEFT side of the back.
+
+TWO DESIGNS (choose one)
+- Option-B-Full-Colour  : colour background on the whole envelope
+- Option-A-Colour-Panel : white envelope with a colour panel on the right of the front
+
+TWO PRINT COPIES FOR EACH DESIGN
+- COPY-1_Colour-Both-Sides
+    Page 1 = FRONT (full colour, CMYK)
+    Page 2 = BACK  (full colour, CMYK)
+
+- COPY-2_Colour-Front_Black-Back   (cheaper)
+    Page 1 = FRONT (full colour, CMYK)
+    Page 2 = BACK  (1 colour: BLACK ink only, K 100%. No C, M or Y on this page.)
+
+WHICH FILE TO PRINT FROM
+- Use the files ending in _CMYK.pdf. They are ready for press.
+- The _RGB.pdf files are the same designs in screen colours (for digital printing or proofing).
+- The .jpg files are 300 dpi images with bleed (no crop marks), for presses that work in
+  CorelDRAW or Photoshop.
+
+IMPORTANT CHECKS BEFORE PRINTING
+1. Print one proof and scan the QR code. It must open: https://isolutionspakistan.web.app
+2. Keep the QR code at least 25 mm wide. Do not shrink it.
+3. Colours on paper look slightly less bright than on a phone or computer screen. This is normal.
+4. Paper suggestion: 120–150 gsm white uncoated or matt paper.
+5. The logo image is low resolution. If you have the original logo file (AI / CDR / EPS / SVG),
+   replace it for a sharper print.
+6. Check the shop addresses before the full print run:
+   - Shop # G98–99, Ground Floor, Star City Mall, Saddar, Karachi
+   - Shop # G-A30, Saima Drive-In Mall, Near Millennium Mall, Karachi
+   - isolutionspakistan.com

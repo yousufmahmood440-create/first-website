@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iSolutions — Premium Envelope v8 (colour panel / full colour)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=block" rel="stylesheet">
+<style>
+  /* DL envelope 220 x 110 mm + 3 mm bleed = 226 x 116 mm. Flap on the LEFT short edge. */
+  @page { size: 226mm 116mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  .sheet { width: 226mm; height: 116mm; position: relative; overflow: hidden; page-break-after: always;
+           color: #1f2b55; background: #ffffff; }
+  .trim  { position: absolute; left: 3mm; top: 3mm; width: 220mm; height: 110mm; }
+
+  /* brand colour wash: sky blue -> royal blue -> lavender -> pink (from the wordmark) */
+  .wash {
+    background:
+      radial-gradient(55% 45% at 18% 12%, #9fe2f8 0%, rgba(159,226,248,0) 75%),
+      radial-gradient(60% 55% at 90% 20%, #b9a2f2 0%, rgba(185,162,242,0) 75%),
+      radial-gradient(70% 55% at 75% 100%, #f2a6cf 0%, rgba(242,166,207,0) 75%),
+      radial-gradient(60% 55% at 5% 95%, #6fa6ec 0%, rgba(111,166,236,0) 75%),
+      linear-gradient(165deg, #6fcdf2 0%, #6f9cec 38%, #9b86e6 68%, #e597c8 100%);
+  }
+  .grad-text { background: linear-gradient(95deg, #2fb3e6 0%, #4f8fe0 35%, #9a72dd 70%, #e470ad 100%);
+               -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-line { background: linear-gradient(90deg, #2fb3e6 0%, #4f8fe0 35%, #9a72dd 70%, #e470ad 100%); }
+  .label { font-size: 1.9mm; font-weight: 600; letter-spacing: .75mm; color: #6e7aa0; }
+
+  /* colour logo badge, used as supplied, cropped to its circle */
+  .badge { position: absolute; border-radius: 50%; overflow: hidden; }
+  .badge img { position: absolute; width: 123%; height: 123%; left: -11.5%; top: -12.2%; max-width: none; }
+
+  /* ---------- FRONT ---------- */
+  .f-panel { position: absolute; left: 147mm; top: -3mm; right: -3mm; bottom: -3mm; }
+  .f-top   { position: absolute; left: 18mm; top: 14mm; display: flex; align-items: center; gap: 2.6mm; }
+  .f-top i { width: 6mm; height: .5mm; border-radius: 1mm; display: block; }
+  .f-badge { width: 26mm; height: 26mm; left: 18mm; top: 40mm; box-shadow: 0 0 0 .8mm #fff, 0 0 0 1.05mm #c9b9f2, 0 1.5mm 4mm rgba(80,110,200,.18); }
+  .f-text  { position: absolute; left: 51mm; top: 43.5mm; }
+  .f-name  { font-size: 13.2mm; font-weight: 800; letter-spacing: -.55mm; line-height: .9; }
+  .f-sub   { display: flex; align-items: center; gap: 2.2mm; margin-top: 3.8mm; padding-left: .4mm; white-space: nowrap; }
+  .f-sub b  { font-size: 2mm; font-weight: 600; letter-spacing: .95mm; color: #4a5680; }
+  .f-sub i  { width: .22mm; height: 2.4mm; background: #c3b4ee; display: block; }
+  .f-sub em { font-size: 2.6mm; font-weight: 400; color: #4a5680; }
+  .f-cats  { position: absolute; left: 18mm; bottom: 13mm; display: flex; align-items: center; gap: 2.6mm; }
+  .f-cats .dot { width: 1mm; height: 1mm; border-radius: 50%; background: #9a72dd; }
+  .f-cats .label:first-child { color: #1f2b55; font-weight: 700; }
+
+  .card    { position: absolute; left: 155.5mm; top: 18mm; width: 56mm; height: 66mm; background: #fff; border-radius: 3.2mm;
+             box-shadow: 0 2mm 6mm rgba(40,50,120,.16); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .card .label { color: #1f2b55; font-weight: 700; padding-left: .75mm; }
+  .card img { width: 33mm; height: 33mm; display: block; margin: 3mm 0 2.6mm; }
+  .card p  { font-size: 2.15mm; font-weight: 500; color: #4a5680; }
+  .card .bar { width: 10mm; height: .5mm; border-radius: 1mm; margin-top: 3mm; }
+  .f-web   { position: absolute; left: 147mm; right: 0; bottom: 12mm; text-align: center; font-size: 2.15mm; font-weight: 600; letter-spacing: .35mm; color: #fff; }
+
+  /* ---------- BACK (flap on the left) ---------- */
+  .flap    { position: absolute; left: -3mm; top: -3mm; width: 70mm; height: 116mm;
+             clip-path: polygon(0 0, 3mm 0, 67mm 58mm, 3mm 116mm, 0 116mm); }
+  .b-badge { width: 15mm; height: 15mm; right: 24mm; top: 21mm; box-shadow: 0 0 0 .7mm #fff, 0 0 0 .95mm #c9b9f2; }
+  .b-head  { position: absolute; left: 24mm; top: 22mm; }
+  .b-name  { font-size: 8mm; font-weight: 800; letter-spacing: -.3mm; line-height: 1; }
+  .b-head .label { margin-top: 2.2mm; }
+  .b-rule  { position: absolute; left: 24mm; right: 24mm; top: 43mm; height: .35mm; border-radius: 1mm; }
+  .b-cols  { position: absolute; left: 24mm; right: 24mm; top: 51mm; display: grid; grid-template-columns: 1fr 1fr .8fr; gap: 10mm; }
+  .col b   { display: block; font-size: 2.2mm; font-weight: 700; letter-spacing: .25mm; margin-bottom: 1.2mm; }
+  .col span{ display: block; font-size: 2.2mm; line-height: 1.6; color: #4a5680; }
+  .col .pin { display: inline-block; width: 1.3mm; height: 1.3mm; border-radius: 50%; margin-right: 1.4mm; vertical-align: .25mm; }
+  .b-foot  { position: absolute; left: 24mm; right: 24mm; bottom: 15mm; display: flex; justify-content: space-between; align-items: center; }
+  .b-foot em { font-size: 2.4mm; font-style: italic; font-weight: 500; color: #4a5680; }
+  .b-edge  { position: absolute; left: -3mm; right: -3mm; bottom: -3mm; height: 4mm; }
+
+  /* ---------- FULL COLOUR variant ---------- */
+  .full.sheet { color: #ffffff; }
+  .full .f-name, .full .b-name { background: none; -webkit-text-fill-color: #ffffff; color: #ffffff; }
+  .full .label, .full .f-cats .label:first-child { color: #ffffff; font-weight: 700; text-shadow: 0 0 .5mm rgba(40,60,140,.35); }
+  .full .f-sub em, .full .col span, .full .b-foot em, .full .f-web { text-shadow: 0 0 .5mm rgba(40,60,140,.3); }
+  .full .f-sub b, .full .f-sub em, .full .col span, .full .b-foot em { color: rgba(255,255,255,.92); }
+  .full .f-sub i { background: rgba(255,255,255,.6); }
+  .full .f-cats .dot { background: #ffffff; }
+  .full .f-top i, .full .b-rule { background: rgba(255,255,255,.75); }
+  .full .col .pin { background: #ffffff !important; }
+  .full .f-badge, .full .b-badge { box-shadow: 0 0 0 .8mm #fff, 0 1.5mm 4mm rgba(40,50,120,.22); }
+  .full .card { box-shadow: 0 2.5mm 7mm rgba(40,50,120,.22); }
+  .full .card .label { color: #1f2b55; }
+  .full .f-div { position:absolute; left:147mm; top:14mm; bottom:14mm; width:.25mm; background: rgba(255,255,255,.45); }
+  .full .wash-bg { position:absolute; left:-3mm; top:-3mm; right:-3mm; bottom:-3mm; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const sides = (q.get('side') || 'front,back').split(',');
+  const variants = (q.get('v') || 'panel,full').split(',');
+  const BADGE = 'assets/logo-color-badge.jpg', QR = 'assets/qr.svg';
+
+  const front = v => `
+    <section class="sheet ${v}"><div class="trim">
+      ${v==='full' ? '<div class="wash-bg wash"></div><div class="f-div"></div>' : '<div class="f-panel wash"></div>'}
+      <div class="f-top"><i class="grad-line"></i><span class="label">THANK YOU FOR YOUR PURCHASE</span></div>
+      <div class="badge f-badge"><img src="${BADGE}" alt="iSolutions logo"></div>
+      <div class="f-text">
+        <div class="f-name grad-text">iSolutions</div>
+        <div class="f-sub"><b>PAKISTAN</b><i></i><em>Digital Power. In Your Pocket.</em></div>
+      </div>
+      <div class="f-cats"><span class="label">ONE ROOF SOLUTION</span><span class="dot"></span><span class="label">MOBILE</span><span class="dot"></span><span class="label">ACCESSORIES</span><span class="dot"></span><span class="label">REPAIRING</span></div>
+      <div class="card">
+        <div class="label">SCAN TO CONNECT</div>
+        <img src="${QR}" alt="QR code to isolutionspakistan.web.app">
+        <p>Call or WhatsApp our team</p>
+        <div class="bar grad-line"></div>
+      </div>
+      <div class="f-web">isolutionspakistan.com</div>
+    </div></section>`;
+
+  const back = v => `
+    <section class="sheet ${v}"><div class="trim">
+      ${v==='full' ? '<div class="wash-bg wash"></div>' : ''}
+      <div class="badge b-badge"><img src="${BADGE}" alt=""></div>
+      <div class="b-head">
+        <div class="b-name grad-text">iSolutions</div>
+        <div class="label">ONE ROOF SOLUTION</div>
+      </div>
+      <div class="b-rule grad-line"></div>
+      <div class="b-cols">
+        <div class="col"><b><span class="pin" style="background:#2fb3e6"></span>Star City Mall</b><span>Shop # G98–99, Ground Floor<br>Saddar, Karachi</span></div>
+        <div class="col"><b><span class="pin" style="background:#9a72dd"></span>Saima Drive-In Mall</b><span>Shop # G-A30<br>Near Millennium Mall, Karachi</span></div>
+        <div class="col"><b><span class="pin" style="background:#e470ad"></span>Online</b><span>isolutionspakistan.com</span></div>
+      </div>
+      <div class="b-foot"><em>Digital Power. In Your Pocket.</em><span class="label">MOBILE · ACCESSORIES · REPAIRING</span></div>
+      ${v==='full' ? '' : '<div class="b-edge wash"></div>'}
+    </div></section>`;
+
+  let html = '';
+  for (const v of variants) for (const s of sides) html += (s === 'front' ? front : back)(v);
+  document.write(html);
+</script>
+</body>
+</html>
